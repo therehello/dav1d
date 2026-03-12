@@ -30,6 +30,10 @@
 
 #include "config.h"
 
+#if defined(__MACH__)
+.subsections_via_symbols
+#endif
+
 #if ARCH_AARCH64
 #define x18 do_not_use_x18
 #define w18 do_not_use_w18

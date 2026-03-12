@@ -109,7 +109,9 @@ function cdef_filter\w\suffix\()_\bpc\()bpc_neon
 .if \bpc == 8
         ldr             w8,  [sp]                   // edges
         cmp             w8,  #0xf
-        b.eq            cdef_filter\w\suffix\()_edged_8bpc_neon
+        b.ne            9f
+        b               cdef_filter\w\suffix\()_edged_8bpc_neon
+9:
 .endif
 .if \pri
 .if \bpc == 16

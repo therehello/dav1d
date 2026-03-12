@@ -684,8 +684,8 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_4x4_8bpc_neon, export=1
         b               L(itx_4x4_end)
 1:
 .endif
-        adr             x4,  inv_\txfm1\()_4h_x4_neon
-        adr             x5,  inv_\txfm2\()_4h_x4_neon
+        adr_rel         x4,  inv_\txfm1\()_4h_x4_neon
+        adr_rel         x5,  inv_\txfm2\()_4h_x4_neon
         b               inv_txfm_add_4x4_neon
 endfunc
 .endm
@@ -914,11 +914,11 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_8x8_8bpc_neon, export=1
 .ifc \txfm1\()_\txfm2, dct_dct
         idct_dc         8,   8,   1
 .endif
-        adr             x5,  inv_\txfm2\()_8h_x8_neon
+        adr_rel         x5,  inv_\txfm2\()_8h_x8_neon
 .ifc \txfm1, identity
         b               inv_txfm_identity_add_8x8_neon
 .else
-        adr             x4,  inv_\txfm1\()_8h_x8_neon
+        adr_rel         x4,  inv_\txfm1\()_8h_x8_neon
         b               inv_txfm_add_8x8_neon
 .endif
 endfunc
@@ -1001,8 +1001,8 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_\w\()x\h\()_8bpc_neon, export=1
 .ifc \txfm1\()_\txfm2, dct_dct
         idct_dc         \w,  \h,  0
 .endif
-        adr             x4,  inv_\txfm1\()_\h\()h_x\w\()_neon
-        adr             x5,  inv_\txfm2\()_\w\()h_x\h\()_neon
+        adr_rel         x4,  inv_\txfm1\()_\h\()h_x\w\()_neon
+        adr_rel         x5,  inv_\txfm2\()_\w\()h_x\h\()_neon
         b               inv_txfm_add_\w\()x\h\()_neon
 endfunc
 .endm
@@ -1469,12 +1469,12 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_16x16_8bpc_neon, export=1
         idct_dc         16,  16,  2
 .endif
 .ifc \txfm1, identity
-        adr             x9,  inv_txfm_horz_identity_16x8_neon
+        adr_rel         x9,  inv_txfm_horz_identity_16x8_neon
 .else
-        adr             x9,  inv_txfm_horz_16x8_neon
-        adr             x4,  inv_\txfm1\()_8h_x16_neon
+        adr_rel         x9,  inv_txfm_horz_16x8_neon
+        adr_rel         x4,  inv_\txfm1\()_8h_x16_neon
 .endif
-        adr             x5,  inv_\txfm2\()_8h_x16_neon
+        adr_rel         x5,  inv_\txfm2\()_8h_x16_neon
         mov             x13, #\eob_half
         b               inv_txfm_add_16x16_neon
 endfunc
@@ -1643,15 +1643,15 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_\w\()x\h\()_8bpc_neon, export=1
 .endif
 .if \w == 4
 .ifnc \txfm1, identity
-        adr             x4,  inv_\txfm1\()_8h_x\w\()_neon
+        adr_rel         x4,  inv_\txfm1\()_8h_x\w\()_neon
 .endif
-        adr             x5,  inv_\txfm2\()_4h_x\h\()_neon
+        adr_rel         x5,  inv_\txfm2\()_4h_x\h\()_neon
         mov             w13, #\eob_half
 .else
 .ifnc \txfm1, identity
-        adr             x4,  inv_\txfm1\()_4h_x\w\()_neon
+        adr_rel         x4,  inv_\txfm1\()_4h_x\w\()_neon
 .endif
-        adr             x5,  inv_\txfm2\()_8h_x\h\()_neon
+        adr_rel         x5,  inv_\txfm2\()_8h_x\h\()_neon
 .endif
 .ifc \txfm1, identity
         b               inv_txfm_identity_add_\w\()x\h\()_neon
@@ -1816,9 +1816,9 @@ function inv_txfm_add_\txfm1\()_\txfm2\()_\w\()x\h\()_8bpc_neon, export=1
         idct_dc         \w,  \h,  1
 .endif
 .ifnc \txfm1, identity
-        adr             x4,  inv_\txfm1\()_8h_x\w\()_neon
+        adr_rel         x4,  inv_\txfm1\()_8h_x\w\()_neon
 .endif
-        adr             x5,  inv_\txfm2\()_8h_x\h\()_neon
+        adr_rel         x5,  inv_\txfm2\()_8h_x\h\()_neon
 .if \w == 8
         mov             x13, #\eob_half
 .endif
@@ -2385,7 +2385,7 @@ function inv_txfm_add_dct_dct_16x32_8bpc_neon, export=1
         sub             sp,  sp,  #1024
         movrel          x13, eob_16x32
         ldrh            w12, [x13], #2
-        adr             x4,  inv_dct_8h_x16_neon
+        adr_rel         x4,  inv_dct_8h_x16_neon
 
 .irp i, 0, 8, 16, 24
         add             x6,  sp,  #(\i*16*2)
@@ -2433,7 +2433,7 @@ function inv_txfm_add_dct_dct_32x16_8bpc_neon, export=1
         mov             x15, x30
         sub             sp,  sp,  #1024
 
-        adr             x5,  inv_dct_8h_x16_neon
+        adr_rel         x5,  inv_dct_8h_x16_neon
 
 .irp i, 0, 8
         add             x6,  sp,  #(\i*32*2)
@@ -3204,7 +3204,7 @@ function inv_txfm_add_dct_dct_64x16_8bpc_neon, export=1
         b.gt            2b
 
 3:
-        adr             x5,  inv_dct_8h_x16_neon
+        adr_rel         x5,  inv_dct_8h_x16_neon
         mov             x8,  #64*2
 .irp i, 0, 8, 16, 24, 32, 40, 48, 56
         add             x6,  x0,  #(\i)
@@ -3227,7 +3227,7 @@ function inv_txfm_add_dct_dct_16x64_8bpc_neon, export=1
         movrel          x13, eob_16x32
         ldrh            w12, [x13], #2
 
-        adr             x4,  inv_dct_8h_x16_neon
+        adr_rel         x4,  inv_dct_8h_x16_neon
 .irp i, 0, 8, 16, 24
         add             x6,  x5,  #(\i*16*2)
 .if \i > 0

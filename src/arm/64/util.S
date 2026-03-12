@@ -36,6 +36,16 @@
 #define __has_feature(x) 0
 #endif
 
+// Use movrel instead of adr for symbol addresses when building for Mach-O with
+// subsections_via_symbols, as adr produces unsupported fixups in that case.
+.macro  adr_rel rd, val
+#if defined(__APPLE__)
+        movrel          \rd, \val
+#else
+        adr             \rd, \val
+#endif
+.endm
+
 .macro  movrel rd, val, offset=0
 #if defined(__APPLE__)
   .if \offset < 0

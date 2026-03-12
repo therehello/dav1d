@@ -3459,7 +3459,9 @@ L(ipred_z3_fill1_large_h16):
         cmp             w8,  w6                   // base >= max_base_y
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         add             x8,  x2,  w8,  uxtw
         add             x10, x2,  w10, uxtw
         dup             v4.16b,  w9               // frac
@@ -3538,7 +3540,9 @@ endjumptable
 function ipred_z3_fill_padding_neon, export=0
         cmp             w3,  #16
         movrel          x8,  ipred_z3_fill_padding_tbl
-        b.gt            ipred_z3_fill_padding_wide
+        b.le            7f
+        b               ipred_z3_fill_padding_wide
+7:
         // w3 = remaining width, w4 = constant height
         mov             w12, w4
 

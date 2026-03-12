@@ -147,7 +147,9 @@
 .macro padding_func w, stride, rn, rw
 function cdef_padding\w\()_8bpc_neon, export=1
         cmp             w7,  #0xf // fully edged
-        b.eq            cdef_padding\w\()_edged_8bpc_neon
+        b.ne            9f
+        b               cdef_padding\w\()_edged_8bpc_neon
+9:
         movi            v30.8h,  #0x80, lsl #8
         mov             v31.16b, v30.16b
         sub             x0,  x0,  #2*(2*\stride+2)

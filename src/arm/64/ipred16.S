@@ -3474,7 +3474,9 @@ function ipred_z3_fill1_16bpc_neon, export=1
         cmp             w8,  w6                   // base >= max_base_x
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         lsl             w8,  w8,  #1
         lsl             w10, w10, #1
         ldr             q0,  [x2, w8, uxtw]       // left[base]
@@ -3516,7 +3518,9 @@ function ipred_z3_fill1_16bpc_neon, export=1
         cmp             w8,  w6                   // base >= max_base_x
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         add             x8,  x2,  w8,  uxtw #1
         add             x10, x2,  w10, uxtw #1
         dup             v4.8h,   w9               // frac
@@ -3576,7 +3580,9 @@ function ipred_z3_fill1_16bpc_neon, export=1
         cmp             w8,  w6                   // base >= max_base_y
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         add             x8,  x2,  w8,  uxtw #1
         add             x10, x2,  w10, uxtw #1
         dup             v6.8h,   w9               // frac
@@ -3671,7 +3677,9 @@ endjumptable
 function ipred_z3_fill_padding_neon, export=0
         cmp             w3,  #8
         movrel          x8,  ipred_z3_fill_padding_tbl
-        b.gt            ipred_z3_fill_padding_wide
+        b.le            7f
+        b               ipred_z3_fill_padding_wide
+7:
         // w3 = remaining width, w4 = constant height
         mov             w12, w4
 
@@ -3805,7 +3813,9 @@ function ipred_z3_fill2_16bpc_neon, export=1
         cmp             w8,  w6                   // base >= max_base_x
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         lsl             w8,  w8,  #1
         lsl             w10, w10, #1
         ldr             q0,  [x2, w8, uxtw]       // top[base]
@@ -3847,7 +3857,9 @@ function ipred_z3_fill2_16bpc_neon, export=1
         cmp             w8,  w6                   // base >= max_base_x
         lsr             w10, w7,  #6              // base
         and             w11, w7,  #0x3e           // frac
-        b.ge            ipred_z3_fill_padding_neon
+        b.lt            7f
+        b               ipred_z3_fill_padding_neon
+7:
         add             x8,  x2,  w8,  uxtw #1
         add             x10, x2,  w10, uxtw #1
         dup             v4.8h,   w9               // frac
@@ -4205,7 +4217,9 @@ filter_fn 12
 function ipred_filter_16bpc_neon, export=1
         ldr             w8,  [sp]
         cmp             w8,  0x3ff
-        b.le            ipred_filter_10bpc_neon
+        b.gt            7f
+        b               ipred_filter_10bpc_neon
+7:
         b               ipred_filter_12bpc_neon
 endfunc
 
